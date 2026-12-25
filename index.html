@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mode Syndicate: polo and round-neck T-shirts</title>
+<meta name="description" content="Polo and round-neck T-shirts for men and women in eight colours. See each one moving on a model, then pick your colour and size.">
+<meta name="theme-color" content="#f5d98c">
+<meta property="og:title" content="Mode Syndicate">
+<meta property="og:description" content="Polo and round-neck T-shirts for men and women in eight colours.">
+<meta property="og:image" content="https://aidukaan123-create.github.io/mode-syndicate/assets/share.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/male.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<header class="top">
+  <a class="mark" href="#top">Mode Syndicate</a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#colours">Colours</a><a href="#sizes">Sizes</a></nav>
+  <button class="bagbtn" type="button" data-open-bag>Bag <span data-bag-count>0</span></button>
+</header>
+
+<main id="top">
+  <section class="story" aria-label="The collection">
+    <div class="pin">
+      <h1 class="word" aria-label="Mode Syndicate"><span aria-hidden="true" data-w="0">Mode</span><span aria-hidden="true" data-w="1">Syndicate</span></h1>
+      <div class="floor" aria-hidden="true"></div>
+      <canvas id="stage" aria-label="A model walking in the selected T-shirt" role="img"></canvas>
+      <p class="loading" role="status"><span data-load>Getting dressed</span></p>
+
+      <div class="ch" data-ch="0"><p class="lead">T-shirts in two shapes, polo and round neck, for men and women.</p><a class="btn" href="#shop">Choose yours</a></div>
+      <div class="ch" data-ch="1"><h2>The polo</h2><p>A collar with a proper stand, three buttons and ribbed cuffs. Watch how it sits while he walks.</p></div>
+      <div class="ch" data-ch="2"><h2>Eight colours</h2><p>Keep scrolling and watch the dye climb.</p><p class="dyename" aria-hidden="true"></p></div>
+      <div class="ch" data-ch="3"><h2>The round neck</h2><p>A close rib at the neck, a straight hem, and nothing else to think about.</p></div>
+      <div class="ch" data-ch="4"><h2 class="bigsize" aria-live="off"><span data-bigsize>S</span></h2><p>The same walk in every size, so you can see how each one hangs. Chest <b data-chest>93</b> cm.</p></div>
+
+      <form class="ch panel" data-ch="5" aria-label="Choose your T-shirt">
+        <fieldset class="big"><legend class="vh">For</legend><label><input type="radio" name="sex" value="male"><span>Men</span></label><label><input type="radio" name="sex" value="female"><span>Women</span></label></fieldset>
+        <fieldset class="big"><legend class="vh">Shape</legend><label><input type="radio" name="kind" value="polo"><span>Polo</span></label><label><input type="radio" name="kind" value="round"><span>Round neck</span></label></fieldset>
+        <fieldset class="dips"><legend>Colour: <b data-colorname></b></legend><div data-dips></div></fieldset>
+        <fieldset class="sizes"><legend>Size: <span data-fit></span></legend><div data-sizes></div></fieldset>
+        <div class="buy"><span class="price" data-price></span><button class="btn" type="submit">Add to bag</button></div>
+        <p class="hint"><a href="#sizes">Find my size</a><span class="drag">Drag the model to turn it around</span></p>
+      </form>
+      <div class="turn" role="group" aria-label="Turn the model"><button type="button" data-turn="0">Front</button><button type="button" data-turn="1.5708">Side</button><button type="button" data-turn="3.1416">Back</button></div>
+    </div>
+    <span id="shop" class="anchor"></span>
+  </section>
+
+  <section class="rail" id="colours" aria-label="All eight colours">
+    <div class="railpin"><ul data-rail></ul></div>
+  </section>
+
+  <section class="fitsec" id="sizes">
+    <div class="finder">
+      <h2>Find your size</h2>
+      <p>Measure around the fullest part of your chest, under the arms.</p>
+      <div class="seg" role="radiogroup" aria-label="For"><label><input type="radio" name="fsex" value="male" checked><span>Men</span></label><label><input type="radio" name="fsex" value="female"><span>Women</span></label></div>
+      <label class="range"><span>My chest is <output data-cm>98</output> cm</span><input type="range" min="76" max="118" value="98" data-chestin></label>
+      <p class="result" role="status">Your size is <b data-rec>L</b></p>
+      <p data-recnote></p>
+      <button class="btn" type="button" data-usesize>Try this size on the model</button>
+    </div>
+    <div class="tablewrap"><table><caption>T-shirt measurements in centimetres</caption><thead><tr><th scope="col">Size</th><th scope="col">Fits chest</th><th scope="col">Shirt chest</th><th scope="col">Length</th></tr></thead><tbody data-table></tbody></table></div>
+  </section>
+</main>
+<footer><p class="fword" aria-hidden="true">Mode Syndicate</p><nav aria-label="Footer"><a href="#shop">Shop</a><a href="#colours">Colours</a><a href="#sizes">Sizes</a><a href="#top">Back to top</a></nav></footer>
+
+<dialog class="bag" aria-labelledby="bagh"><div class="baghead"><h2 id="bagh">Your bag</h2><button type="button" data-close-bag>Close</button></div><ul data-lines></ul><div class="bagfoot" data-bagfoot></div></dialog>
+<noscript><p style="padding:6rem 1.5rem">Turn on JavaScript to see the T-shirts on the model and add them to your bag.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
