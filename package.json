@@ -1,3 +1,0 @@
-{ "name": "mode-syndicate", "private": true, "type": "module",
-  "scripts": { "build": "esbuild src/app.js --bundle --minify --format=esm --target=es2022 --outfile=app.js" },
-  "devDependencies": { "esbuild": "^0.25.0", "three": "0.180.0" } }

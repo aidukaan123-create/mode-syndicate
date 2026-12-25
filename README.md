@@ -1,25 +1,20 @@
 # Mode Syndicate
 
-3D storefront for polo and round-neck T-shirts. It is a static site, so GitHub Pages serves this folder as it is.
+Storefront for polo and round-neck T-shirts. It is a plain static site: no build step, GitHub Pages serves this folder as it is.
 
-## Change prices, colours, sizes or the WhatsApp number
+## Change prices, sizes or the WhatsApp number
 
-Edit `src/config.js`, then rebuild:
-
-    npm install
-    npm run build
-
-Commit `src/config.js` and `app.js`. The page updates about a minute after you push.
+Edit `config.js` and commit. The live page updates about a minute later.
 Set `whatsapp` to your number (country code first, digits only) to turn on "Order on WhatsApp" in the bag.
-If you add or change a colour, its still pictures in `assets/stills` need rendering again.
 
-## What is in here
+## Use your own photos
 
-- `index.html`, `style.css`: the page
-- `src/`: the page logic and the 3D stage. `app.js` is the built version
-- `assets/male.bin`, `assets/female.bin`: walking models with simulated clothes, 16 frames per walk cycle, sizes S to XXL
-- `tools/`: the scripts that made the models, for reference
+Photos are in `assets/people`, named `<code>-<colour>.webp`:
+`mp` men's polo, `mr` men's round neck, `fp` women's polo, `fr` women's round neck, `duo` the opening shot (cut out, transparent).
+Replace a file with your own at the same name. Product photos are 1080 x 1350.
 
-## Credits
+## Photo credits
 
-Body base mesh: MakeHuman (CC0). Fonts: Anybody and Instrument Sans (SIL Open Font License). 3D: three.js (MIT).
+Stock photos from Pexels, free for commercial use, with the shirts recoloured:
+17984122 (men's polo), 8498700 (men's round neck), 7648362 (women's polo), 6311578 (women's round neck), 8217431 (opening shot).
+The models do not endorse the brand. Fonts: Anybody and Instrument Sans (SIL Open Font License).
