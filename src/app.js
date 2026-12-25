@@ -88,7 +88,7 @@ function frame(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
   const r = story.getBoundingClientRect(), span = r.height - innerHeight, target = clamp(-r.top / span) * (N + .35);
   P = calm.matches || Math.abs(target - P) > 1.6 ? target : P + (target - P) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - P) < .0004) P = target;
-  const on = r.bottom > 30, fit = P > 4.62;
+  const on = r.bottom > (narrow ? 66 : 30), fit = P > 4.62;
   document.documentElement.style.setProperty('--markop', !on || (P > .45 && !narrow) ? 1 : 0);
   $('.top').classList.toggle('solid', !on && (narrow || rail.getBoundingClientRect().bottom < 60));
 
