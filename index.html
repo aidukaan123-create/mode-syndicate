@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#shop">Skip to the shop</a>
+<a class="skip" href="#polo">Skip to the shop</a>
 <header class="top">
   <a class="mark" href="#top">Mode Syndicate</a>
-  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#colours">Colours</a><a href="#sizes">Sizes</a></nav>
+  <nav aria-label="Main"><a href="#polo">Polo</a><a href="#round">Round neck</a><a href="#sizes">Sizes</a></nav>
   <button class="bagbtn" type="button" data-open-bag>Bag <span data-bag-count>0</span></button>
 </header>
 
@@ -28,50 +28,54 @@
       <img class="wall" src="assets/people/wall.webp" alt="">
       <h1 class="word" aria-label="Mode Syndicate"><span aria-hidden="true">Mode</span><span aria-hidden="true">Syndicate</span></h1>
       <div class="duo" role="img" aria-label="A woman and a man standing together in matching round-neck T-shirts"></div>
-      <div class="intro"><p>T-shirts in two shapes, polo and round neck, for men and women.</p><a class="btn" href="#shop">Choose yours</a></div>
+      <div class="intro"><p>T-shirts in two shapes, polo and round neck, for men and women.</p><a class="btn" href="#polo">Choose yours</a></div>
       <ol class="names" aria-label="Five colours"></ol>
     </div>
   </section>
 
-  <div class="stack">
-    <section class="look" data-tone="dark" style="--b:#4f1a27;--f:#f6eaec">
-      <div class="lookin"><figure><img src="assets/people/fp-burgundy.webp" alt="A red-haired woman in a burgundy polo, close up on the collar and buttons" loading="lazy"></figure>
-      <div class="say"><h2>The polo</h2><p>A soft collar that holds its line, a buttoned placket, and short sleeves that sit close to the arm.</p><button type="button" class="btn" data-pick="female,polo,burgundy">See it in the shop</button></div></div>
-    </section>
-    <section class="look flip" data-tone="dark" style="--b:#1b2740;--f:#eceef4">
-      <div class="lookin"><figure><img src="assets/people/mr-midnight.webp" alt="A smiling man in a midnight blue round-neck T-shirt against an olive wall" loading="lazy"></figure>
-      <div class="say"><h2>The round neck</h2><p>A close ribbed neckline, a relaxed body, and a straight hem you can leave out.</p><button type="button" class="btn" data-pick="male,round,midnight">See it in the shop</button></div></div>
-    </section>
-  </div>
-
-  <section class="shop" id="shop" data-tone="shop" aria-label="Choose your T-shirt">
-    <div class="photo" role="img"></div>
-    <form class="panel">
-      <fieldset class="big"><legend class="vh">For</legend><label><input type="radio" name="sex" value="male"><span>Men</span></label><label><input type="radio" name="sex" value="female"><span>Women</span></label></fieldset>
-      <fieldset class="big"><legend class="vh">Shape</legend><label><input type="radio" name="kind" value="polo"><span>Polo</span></label><label><input type="radio" name="kind" value="round"><span>Round neck</span></label></fieldset>
-      <fieldset class="dips"><legend>Colour: <b data-colorname></b></legend><div data-dips></div></fieldset>
-      <fieldset class="sizes"><legend>Size: <i data-fit></i></legend><div data-sizes></div></fieldset>
-      <div class="buy"><span class="price" data-price></span><button class="btn" type="submit">Add to bag</button></div>
-      <p class="hint"><a href="#sizes">Find my size</a></p>
-    </form>
+  <section class="range" id="polo" data-tone="light" aria-labelledby="polo-h">
+    <div class="about"><h2 id="polo-h">The polo</h2><p>A soft collar and an easy drape. Wear it with tailored trousers or with nothing smarter than jeans.</p><p class="cost" data-cost="polo"></p><a href="#sizes">Find your size</a></div>
+    <div class="cards">
+      <article class="card" data-card data-sex="male" data-kind="polo" data-color="onyx"></article>
+      <article class="card" data-card data-sex="female" data-kind="polo" data-color="burgundy"></article>
+    </div>
   </section>
 
-  <section class="cols" id="colours" data-tone="dark" aria-label="All five colours"><ul data-cols></ul></section>
+  <section class="range flip" id="round" data-tone="light" aria-labelledby="round-h">
+    <div class="about"><h2 id="round-h">The round neck</h2><p>A close neckline and a clean front, with no logo and no print.</p><p class="cost" data-cost="round"></p><a href="#sizes">Find your size</a></div>
+    <div class="cards">
+      <article class="card" data-card data-sex="female" data-kind="round" data-color="midnight"></article>
+      <article class="card" data-card data-sex="male" data-kind="round" data-color="ivory"></article>
+    </div>
+  </section>
+
+  <section class="closer" data-tone="dark" aria-label="Details">
+    <div class="closepin"><div class="track">
+      <h2>Look closer</h2>
+      <figure><img src="assets/people/detail-1.webp" alt="Open collar of a bottle green polo" loading="lazy"><figcaption>An open collar that lies flat</figcaption></figure>
+      <figure><img src="assets/people/detail-2.webp" alt="Neckline of a burgundy round-neck T-shirt" loading="lazy"><figcaption>A neckline that sits close</figcaption></figure>
+      <figure><img src="assets/people/detail-3.webp" alt="Buttons and fine rib of a midnight polo" loading="lazy"><figcaption>Fine rib and small buttons</figcaption></figure>
+      <figure><img src="assets/people/detail-4.webp" alt="Sleeve of an ivory round-neck T-shirt" loading="lazy"><figcaption>Sleeves that follow the arm</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="open" data-tone="light" aria-label="Bottle green round neck">
+    <div class="openpin"><div class="frame"><picture><source media="(max-width: 820px)" srcset="assets/people/mr-bottle.webp"><img src="assets/people/wide.webp" alt="A man in a bottle green round-neck T-shirt leaning against a pale wall" loading="lazy"></picture></div><div class="openword"><h2>Wear it plain</h2><a class="btn" href="#round">Shop the round neck</a></div></div>
+  </section>
 
   <section class="fitsec" id="sizes" data-tone="light">
     <div class="finder">
       <h2>Find your size</h2>
       <p>Measure around the fullest part of your chest, under the arms.</p>
-      <div class="big" role="radiogroup" aria-label="For"><label><input type="radio" name="fsex" value="male" checked><span>Men</span></label><label><input type="radio" name="fsex" value="female"><span>Women</span></label></div>
-      <label class="range"><span>My chest is <output data-cm>98</output> cm</span><input type="range" min="76" max="118" value="98" data-chestin></label>
-      <p class="result" role="status">Your size is <b data-rec>M</b></p>
-      <p data-recnote></p>
-      <button class="btn" type="button" data-usesize>Shop this size</button>
+      <div class="pick" role="radiogroup" aria-label="For"><label><input type="radio" name="fsex" value="male" checked><span>Men</span></label><label><input type="radio" name="fsex" value="female"><span>Women</span></label></div>
+      <label class="range-in"><span>Chest</span><output><span data-cm>98</span> cm</output><input type="range" min="76" max="118" value="98" data-chestin></label>
+      <div class="answer" role="status"><b data-rec>M</b><p data-recnote></p></div>
+      <button class="btn" type="button" data-usesize>Use this size</button>
     </div>
     <div class="tablewrap"><table><caption>T-shirt measurements in centimetres</caption><thead><tr><th scope="col">Size</th><th scope="col">Fits chest</th><th scope="col">Shirt chest</th><th scope="col">Length</th></tr></thead><tbody data-table></tbody></table></div>
   </section>
 </main>
-<footer data-tone="light"><p class="fword" aria-hidden="true">Mode Syndicate</p><nav aria-label="Footer"><a href="#shop">Shop</a><a href="#colours">Colours</a><a href="#sizes">Sizes</a><a href="#top">Back to top</a></nav></footer>
+<footer data-tone="dark"><p class="fword" aria-hidden="true">Mode Syndicate</p><nav aria-label="Footer"><a href="#polo">Polo</a><a href="#round">Round neck</a><a href="#sizes">Sizes</a><a href="#top">Back to top</a></nav></footer>
 
 <dialog class="bag" aria-labelledby="bagh"><div class="baghead"><h2 id="bagh">Your bag</h2><button type="button" data-close-bag>Close</button></div><ul data-lines></ul><div class="bagfoot" data-bagfoot></div></dialog>
 <noscript><p style="padding:2rem">Turn on JavaScript to choose a T-shirt and add it to your bag.</p></noscript>

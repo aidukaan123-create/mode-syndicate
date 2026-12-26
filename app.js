@@ -8,30 +8,29 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const pic = (s, k, c) => `assets/people/${PHOTO[s][k]}-${c}.webp`;
 const keys = Object.keys(COLORS), valid = (l) => l && COLORS[l.color] && KINDS[l.kind] && SEXES[l.sex] && SIZES[l.size];
 
-/* ---------- shop ---------- */
-const sel = { sex: 'male', kind: 'polo', color: 'onyx', size: 1 }, form = $('.panel'), photo = $('.photo'), shop = $('.shop');
-$('[data-dips]').innerHTML = keys.map((k) => `<label style="--c:${COLORS[k].cloth}"><input type="radio" name="color" value="${k}"><span title="${COLORS[k].name}"></span><b class="vh">${COLORS[k].name}</b></label>`).join('');
-$('[data-sizes]').innerHTML = SIZES.map((s, i) => `<label><input type="radio" name="size" value="${i}"><span>${s}</span></label>`).join('');
-let want = '';
-async function show() {
-  const src = pic(sel.sex, sel.kind, sel.color); if (want === src) return; want = src;
-  const im = new Image(); im.src = src; im.alt = ''; try { await im.decode(); } catch { /* shown when it arrives */ }
-  if (want !== src) return;
-  if (photo.children.length && !calm.matches) im.className = 'dyeing';
-  photo.append(im); setTimeout(() => { while (photo.firstChild !== im && photo.contains(im)) photo.firstChild.remove(); }, im.className ? 1000 : 0);
-}
-function sync() {
-  for (const k in sel) form.elements[k].value = String(sel[k]);
-  const c = COLORS[sel.color], F = FIT[sel.sex];
-  $('[data-colorname]').textContent = c.name; $('[data-fit]').textContent = `chest ${F.chest[sel.size]} cm, length ${F.length[sel.size]} cm`; $('[data-price]').textContent = money(CONFIG.price[sel.kind]);
-  shop.style.setProperty('--b', c.bg); shop.style.setProperty('--f', c.fg); shop.dataset.dark = c.fg > '#888' ? 1 : '';
-  photo.setAttribute('aria-label', `${sel.sex === 'male' ? 'Man' : 'Woman'} wearing the ${KINDS[sel.kind].toLowerCase()} in ${c.name}`); show();
-}
-function choose(o) { Object.assign(sel, o); sync(); store.set('ms-look-2', sel); }
-form.addEventListener('change', (e) => { const { name, value } = e.target; choose({ [name]: name === 'size' ? +value : value }); });
-form.addEventListener('submit', (e) => { e.preventDefault(); add({ ...sel }); });
-const toShop = () => shop.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
-$$('[data-pick]').forEach((b) => b.addEventListener('click', () => { const [sex, kind, color] = b.dataset.pick.split(','); choose({ sex, kind, color }); toShop(); }));
+/* ---------- product cards: colour and size are chosen on the shirt itself ---------- */
+const cards = $$('[data-card]').map((el, n) => {
+  const it = { el, sex: el.dataset.sex, kind: el.dataset.kind, color: el.dataset.color, size: 1 }, id = `c${n}`;
+  el.innerHTML = `<div class="shot"></div><form><p class="line"><b>${SEXES[it.sex]}</b><span data-cname></span></p>
+    <fieldset class="dots"><legend class="vh">Colour</legend>${keys.map((k) => `<label style="--c:${COLORS[k].cloth}"><input type="radio" name="${id}color" value="${k}"${k === it.color ? ' checked' : ''}><span title="${COLORS[k].name}"></span><i class="vh">${COLORS[k].name}</i></label>`).join('')}</fieldset>
+    <fieldset class="pick"><legend class="vh">Size</legend>${SIZES.map((s, i) => `<label><input type="radio" name="${id}size" value="${i}"${i === it.size ? ' checked' : ''}><span>${s}</span></label>`).join('')}</fieldset>
+    <button class="btn" type="submit">Add to bag</button></form>`;
+  it.shot = $('.shot', el); it.form = $('form', el);
+  it.set = async (o) => {
+    Object.assign(it, o); $('[data-cname]', el).textContent = COLORS[it.color].name;
+    $$('input', el).forEach((i) => { i.checked = i.name.endsWith('color') ? i.value === it.color : +i.value === it.size; });
+    const src = pic(it.sex, it.kind, it.color); if (it.src === src) return; it.src = src;
+    const im = new Image(); im.src = src; im.width = 1080; im.height = 1350; im.alt = `${it.sex === 'male' ? 'Man' : 'Woman'} wearing the ${KINDS[it.kind].toLowerCase()} in ${COLORS[it.color].name}`;
+    try { await im.decode(); } catch { /* shown when it arrives */ }
+    if (it.src !== src) return; const wipe = it.shot.children.length && !calm.matches; if (wipe) im.className = 'dyeing';
+    it.shot.append(im); setTimeout(() => { while (it.shot.contains(im) && it.shot.firstChild !== im) it.shot.firstChild.remove(); im.className = ''; }, wipe ? 1000 : 0);
+  };
+  it.form.addEventListener('change', (e) => it.set(e.target.name.endsWith('color') ? { color: e.target.value } : { size: +e.target.value }));
+  it.form.addEventListener('submit', (e) => { e.preventDefault(); add({ sex: it.sex, kind: it.kind, color: it.color, size: it.size }); });
+  it.set({}); return it;
+});
+$$('[data-cost]').forEach((p) => { p.textContent = money(CONFIG.price[p.dataset.cost]); });
+const toShop = () => $('#polo').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
 
 /* ---------- hero ---------- */
 const duo = $('.duo'), hero = $('.hero'), words = $$('.word span'), names = $('.names');
@@ -45,7 +44,7 @@ function fitWords() {
 }
 
 /* ---------- scrolling ---------- */
-const looks = $$('.look'), tones = $$('[data-tone]'), top_ = $('.top'); let P = 0, last = performance.now();
+const closer = $('.closer'), track = $('.track'), open = $('.open'), frameEl = $('.frame'), openImg = $('img', frameEl), openword = $('.openword'), tones = $$('[data-tone]'), top_ = $('.top'); let P = 0, last = performance.now();
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000); last = t;
   const H = innerHeight, r = hero.getBoundingClientRect();
@@ -58,21 +57,22 @@ function frame(t) {
     words.forEach((w, i) => { w.style.fontVariationSettings = `"wdth" ${(150 - 95 * ease(0, 3.6, P)).toFixed(1)}`; });
     $('.word').classList.toggle('soft', on > 0); const f = 1 - ease(.1, .5, P); $('.intro').style.opacity = f; $('.intro').style.visibility = f < .02 ? 'hidden' : 'visible';
   }
-  looks.forEach((l, i) => {
-    const b = l.getBoundingClientRect(); if (b.top > H || b.bottom < 0) return;
-    if (!calm.matches) $('img', l).style.transform = `translate3d(0,${(clamp(b.top / H) * -10).toFixed(2)}%,0) scale(1.12)`;
-    const n = looks[i + 1]; if (n && !calm.matches) { const q = clamp(1 - n.getBoundingClientRect().top / H); $('.lookin', l).style.transform = `scale(${(1 - q * .07).toFixed(4)})`; $('.lookin', l).style.opacity = 1 - q * .5; }
+  if (!calm.matches) cards.forEach((c, i) => {
+    const b = c.el.getBoundingClientRect(); if (b.top > H * 1.2 || b.bottom < -60) return;
+    const q = ease(H * 1.02, H * .42, b.top); c.shot.style.clipPath = `inset(${((1 - q) * 26).toFixed(2)}% ${((1 - q) * 9).toFixed(2)}% 0)`; c.shot.style.setProperty('--z', (1.14 - .14 * q).toFixed(4));
   });
-  let tone = 'light'; for (const s of tones) { const b = s.getBoundingClientRect(); if (b.top <= 34 && b.bottom > 34) tone = s.dataset.tone === 'shop' ? (s.dataset.dark ? 'dark' : 'light') : s.dataset.tone; }
+  const cb = closer.getBoundingClientRect();
+  if (!narrow.matches && cb.top < H && cb.bottom > 0) { const run = Math.max(0, track.scrollWidth - innerWidth); track.style.transform = `translate3d(${(-run * clamp(-cb.top / (cb.height - H))).toFixed(1)}px,0,0)`; }
+  const ob = open.getBoundingClientRect();
+  if (ob.top < H && ob.bottom > 0) {
+    const q = calm.matches ? 1 : ease(-.35, .62, -ob.top / (ob.height - H)); const x = (1 - q) * (narrow.matches ? 14 : 31), y = (1 - q) * 17;
+    frameEl.style.clipPath = `inset(${y.toFixed(2)}% ${x.toFixed(2)}%)`; openImg.style.transform = `scale(${(1.16 - .16 * q).toFixed(4)})`;
+    const w = ease(.55, .95, q); openword.style.opacity = w; openword.style.visibility = w < .02 ? 'hidden' : 'visible';
+  }
+  let tone = 'light'; for (const s of tones) { const b = s.getBoundingClientRect(); if (b.top <= 34 && b.bottom > 34) tone = s.dataset.tone; }
   if (top_.dataset.on !== tone) top_.dataset.on = tone;
-  const pb = photo.getBoundingClientRect(); top_.classList.toggle('onphoto', pb.top <= 34 && pb.bottom > 34);
-  top_.classList.toggle('named', r.bottom < H * .4 || P > .7); top_.classList.toggle('solid', $('#sizes').getBoundingClientRect().top < 34);
+  top_.classList.toggle('named', r.bottom < H * .4 || P > .7); top_.classList.toggle('solid', r.bottom <= 60 && tone === 'light' && (narrow.matches || !(ob.top <= 34 && ob.bottom > 34)));
 }
-
-/* ---------- colours ---------- */
-const LINE = [['ivory', 'female', 'round'], ['onyx', 'male', 'polo'], ['midnight', 'female', 'polo'], ['bottle', 'male', 'round'], ['burgundy', 'female', 'round']];
-$('[data-cols]').innerHTML = LINE.map(([c, s, k], i) => `<li><button type="button" data-i="${i}"><img src="${pic(s, k, c)}" alt="" loading="lazy"><strong>${COLORS[c].name}</strong><em>${KINDS[k]}, ${SEXES[s].toLowerCase()}, ${money(CONFIG.price[k])}</em></button></li>`).join('');
-$('[data-cols]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const [color, sex, kind] = LINE[b.dataset.i]; choose({ color, sex, kind }); toShop(); });
 
 /* ---------- sizes ---------- */
 function finder() {
@@ -85,7 +85,7 @@ function finder() {
   return { sex, size: i };
 }
 $('.finder').addEventListener('input', finder);
-$('[data-usesize]').addEventListener('click', () => { choose(finder()); toShop(); });
+$('[data-usesize]').addEventListener('click', () => { const { sex, size } = finder(); cards.forEach((c) => { if (c.sex === sex) c.set({ size }); }); toShop(); });
 
 /* ---------- bag ---------- */
 const bagEl = $('.bag'); let bag = store.get('ms-bag', []).filter((l) => valid(l) && l.qty > 0);
@@ -108,6 +108,5 @@ bagEl.addEventListener('click', (e) => {
 $('[data-open-bag]').addEventListener('click', () => bagEl.showModal());
 
 /* ---------- start ---------- */
-const saved = store.get('ms-look-2', null); if (valid(saved)) Object.assign(sel, saved);
-sync(); finder(); drawBag(); fitWords(); addEventListener('resize', fitWords);
+finder(); drawBag(); fitWords(); addEventListener('resize', fitWords);
 document.fonts.load('850 100px Anybody').then(fitWords, () => {}); requestAnimationFrame(frame);

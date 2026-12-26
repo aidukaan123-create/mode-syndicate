@@ -9,13 +9,12 @@ export const CONFIG = {
 export const KINDS = { polo: 'Polo', round: 'Round neck' };
 export const SEXES = { male: 'Men', female: 'Women' };
 export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
-// cloth = swatch, bg and fg = the shop section while that colour is chosen
 export const COLORS = {
-  ivory:    { name: 'Ivory',        cloth: '#ece7dd', bg: '#dcd6d3', fg: '#19191b' },
-  onyx:     { name: 'Onyx',         cloth: '#19191b', bg: '#202022', fg: '#f0ecea' },
-  midnight: { name: 'Midnight',     cloth: '#192338', bg: '#1b2740', fg: '#eceef4' },
-  bottle:   { name: 'Bottle green', cloth: '#1c3228', bg: '#1d372c', fg: '#ebf0ec' },
-  burgundy: { name: 'Burgundy',     cloth: '#4d1824', bg: '#4f1a27', fg: '#f6eaec' },
+  ivory:    { name: 'Ivory',        cloth: '#ece7dd' },
+  onyx:     { name: 'Onyx',         cloth: '#19191b' },
+  midnight: { name: 'Midnight',     cloth: '#192338' },
+  bottle:   { name: 'Bottle green', cloth: '#1c3228' },
+  burgundy: { name: 'Burgundy',     cloth: '#4d1824' },
 };
 // Garment measurements in cm, S to XXL. Replace them with the measurements of your real shirts.
 export const FIT = {
